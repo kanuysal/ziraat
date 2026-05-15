@@ -322,6 +322,11 @@
           }
         }
 
+        /* Mobile tap to show alternate image */
+        .hn-s5__ci.is-tapped .hn-s5__ci-img.on-hover {
+          opacity: 1 !important;
+        }
+
         .hn-s5__cl {
           transition-timing-function: linear !important;
         }
@@ -3644,6 +3649,20 @@
       type="text/javascript"
       crossorigin="anonymous"
     ></script>
+    <script>
+      /* hn-s5 mobile tap: show alternate image on touch */
+      (function () {
+        document.addEventListener('click', function (e) {
+          var ci = e.target.closest('.hn-s5__ci');
+          if (!ci) return;
+          var wasActive = ci.classList.contains('is-tapped');
+          document.querySelectorAll('.hn-s5__ci.is-tapped').forEach(function (el) {
+            el.classList.remove('is-tapped');
+          });
+          if (!wasActive) ci.classList.add('is-tapped');
+        });
+      })();
+    </script>
   </body>
 </html>
 
