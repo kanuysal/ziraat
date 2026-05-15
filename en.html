@@ -347,7 +347,7 @@
         }
 
         .hn-s2__ci-img {
-          height: 3.5rem !important;
+          height: 7rem !important;
           width: auto !important;
           filter: brightness(0) invert(1);
         }
@@ -441,28 +441,9 @@
         </div>
       </div>
       <div class="mn-mob">
-        <div
-          popup="open"
-          data-w-id="925956f8-6977-bb95-19a3-0ab18d67ce27"
-          class="mn-link-2"
-        >
-          <div class="mn-link-2-ic w-embed">
-            <svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M22 7.99922H2V6.19922H22V7.99922ZM22 12.9992H2V11.1992H22V12.9992ZM22 17.9992H2V16.1992H22V17.9992Z"
-                fill="currentcolor"
-              ></path>
-            </svg>
-          </div>
-        </div>
+        <a href="ru.html" class="mn-link-2 w-inline-block" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+          <div class="hn-p-normal" style="font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: 0.05em;">RU</div>
+        </a>
         <a
           id="w-node-_925956f8-6977-bb95-19a3-0ab18d67ce29-8d67ce14"
           href="en.html"
@@ -508,20 +489,7 @@
           class="mn-link-2 w-inline-block"
         >
           <div class="mn-link-2-ic w-embed">
-            <svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M1.25 6.25H22.75V19.75H1.25V6.25ZM2.75 7.75V8.05655L12 13.144L21.25 8.05655V7.75H2.75ZM21.25 9.76845L12 14.856L2.75 9.76845V18.25H21.25V9.76845Z"
-                fill="currentcolor"
-              ></path>
-            </svg>
+            <img src="image/logos/telefon.svg" alt="Phone" style="width: 100%; height: 100%; object-fit: contain;">
           </div>
         </a>
       </div>
@@ -1470,6 +1438,43 @@
             </div>
           </div>
         </div>
+        <script>
+          (function () {
+            function initLogoMarquee() {
+              var line = document.querySelector('.hn-s2__line');
+              if (!line) return;
+              var wrappers = Array.from(line.querySelectorAll('.hn-s2__clw'));
+              if (!wrappers.length) return;
+              line.style.cssText += 'overflow:hidden;display:flex;flex-wrap:nowrap;';
+              wrappers.forEach(function (w) {
+                w.style.cssText += 'flex-shrink:0;display:flex;flex-wrap:nowrap;align-items:center;';
+                var cl = w.querySelector('.hn-s2__cl');
+                if (cl) cl.style.cssText += 'display:flex;flex-wrap:nowrap;align-items:center;';
+              });
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  var totalW = wrappers[0].scrollWidth;
+                  var pos = [0, totalW];
+                  var speed = 0.6;
+                  function tick() {
+                    for (var i = 0; i < wrappers.length; i++) {
+                      pos[i] -= speed;
+                      if (pos[i] <= -totalW) pos[i] += totalW * wrappers.length;
+                      wrappers[i].style.transform = 'translateX(' + pos[i] + 'px)';
+                    }
+                    requestAnimationFrame(tick);
+                  }
+                  tick();
+                });
+              });
+            }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', initLogoMarquee);
+            } else {
+              initLogoMarquee();
+            }
+          })();
+        </script>
         <div class="hn-s4">
           <div class="hn-s4__title">
             <div class="hn-s4__h"><h2 class="hn-h2 home">UZMANLIK</h2></div>
